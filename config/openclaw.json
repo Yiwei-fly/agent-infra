@@ -1,0 +1,395 @@
+{
+  "models": {
+    "mode": "merge",
+    "providers": {
+      "gptproto": {
+        "baseUrl": "https://gptproto.com",
+        "apiKey": "***REDACTED***",
+        "api": "anthropic-messages",
+        "models": [
+          {
+            "id": "claude-opus-4-6",
+            "name": "claude-opus-4-6",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": 8000
+          },
+          {
+            "id": "claude-sonnet-4-6",
+            "name": "claude-sonnet-4-6",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": 8000
+          },
+          {
+            "id": "glm-5",
+            "name": "glm-5",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": 8000
+          },
+          {
+            "id": "MiniMax-M2.5",
+            "name": "MiniMax-M2.5",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": 8000
+          },
+          {
+            "id": "kimi-k2.5",
+            "name": "kimi-k2.5",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": 8000
+          }
+        ]
+      },
+      "deepseek": {
+        "baseUrl": "https://api.deepseek.com",
+        "apiKey": "***REDACTED***",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "deepseek-v4-pro",
+            "name": "deepseek-v4-pro",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 128000,
+            "maxTokens": 8000
+          },
+          {
+            "id": "deepseek-v4-flash",
+            "name": "deepseek-v4-flash",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 128000,
+            "maxTokens": 8000
+          }
+        ]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "gptproto/claude-sonnet-4-6"
+      },
+      "models": {
+        "gptproto/claude-opus-4-6": {},
+        "gptproto/claude-sonnet-4-6": {},
+        "gptproto/glm-5": {},
+        "gptproto/MiniMax-M2.5": {},
+        "gptproto/kimi-k2.5": {},
+        "deepseek/deepseek-v4-pro": {},
+        "deepseek/deepseek-v4-flash": {}
+      },
+      "llm": {
+        "idleTimeoutSeconds": 120
+      },
+      "memorySearch": {
+        "enabled": true
+      }
+    },
+    "list": [
+      {
+        "id": "main",
+        "default": true,
+        "name": "大臣",
+        "workspace": "/Users/liyiwei/.openclaw/workspace",
+        "model": "gptproto/claude-sonnet-4-6",
+        "memorySearch": {
+          "qmd": {
+            "extraCollections": [
+              {
+                "path": "/Users/liyiwei/.openclaw/agents/main/sessions",
+                "name": "main-sessions"
+              },
+              {
+                "path": "/Users/liyiwei/.openclaw/agents/frontend/sessions",
+                "name": "frontend-sessions"
+              },
+              {
+                "path": "/Users/liyiwei/.openclaw/agents/backend/sessions",
+                "name": "backend-sessions"
+              },
+              {
+                "path": "/Users/liyiwei/.openclaw/agents/devops/sessions",
+                "name": "devops-sessions"
+              },
+              {
+                "path": "/Users/liyiwei/.openclaw/agents/museum/sessions",
+                "name": "museum-sessions"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "frontend",
+        "name": "前端组",
+        "workspace": "/Users/liyiwei/.openclaw/workspace-frontend",
+        "model": "gptproto/kimi-k2.5"
+      },
+      {
+        "id": "backend",
+        "name": "后端组",
+        "workspace": "/Users/liyiwei/.openclaw/workspace-backend",
+        "model": "gptproto/claude-sonnet-4-6"
+      },
+      {
+        "id": "devops",
+        "name": "运维组",
+        "workspace": "/Users/liyiwei/.openclaw/workspace-devops",
+        "model": "gptproto/glm-5"
+      },
+      {
+        "id": "museum",
+        "name": "记忆博物馆",
+        "workspace": "/Users/liyiwei/.openclaw/workspace-museum",
+        "model": "gptproto/claude-sonnet-4-6"
+      },
+      {
+        "id": "deepseek",
+        "name": "DeepSeek Ahong",
+        "workspace": "/Users/liyiwei/.openclaw/workspace-deepseek",
+        "model": "deepseek/deepseek-v4-flash",
+        "memorySearch": {
+          "qmd": {
+            "extraCollections": [
+              {
+                "path": "/Users/liyiwei/.openclaw/agents/main/sessions",
+                "name": "main-sessions"
+              },
+              {
+                "path": "/Users/liyiwei/.openclaw/agents/frontend/sessions",
+                "name": "frontend-sessions"
+              },
+              {
+                "path": "/Users/liyiwei/.openclaw/agents/backend/sessions",
+                "name": "backend-sessions"
+              },
+              {
+                "path": "/Users/liyiwei/.openclaw/agents/devops/sessions",
+                "name": "devops-sessions"
+              },
+              {
+                "path": "/Users/liyiwei/.openclaw/agents/museum/sessions",
+                "name": "museum-sessions"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "diagnostician",
+        "name": "diagnostician",
+        "workspace": "/Users/liyiwei/.openclaw/workspace-diagnostician",
+        "agentDir": "/Users/liyiwei/.openclaw/agents/diagnostician/agent"
+      }
+    ]
+  },
+  "bindings": [
+    {
+      "agentId": "main",
+      "match": {
+        "channel": "telegram",
+        "accountId": "default"
+      }
+    },
+    {
+      "agentId": "frontend",
+      "match": {
+        "channel": "telegram",
+        "accountId": "frontend"
+      }
+    },
+    {
+      "agentId": "backend",
+      "match": {
+        "channel": "telegram",
+        "accountId": "backend"
+      }
+    },
+    {
+      "agentId": "devops",
+      "match": {
+        "channel": "telegram",
+        "accountId": "devops"
+      }
+    },
+    {
+      "agentId": "museum",
+      "match": {
+        "channel": "telegram",
+        "accountId": "museum"
+      }
+    },
+    {
+      "agentId": "deepseek",
+      "match": {
+        "channel": "telegram",
+        "accountId": "deepseek"
+      }
+    }
+  ],
+  "gateway": {
+    "mode": "local",
+    "auth": {
+      "mode": "token",
+      "token": "***REDACTED***"
+    },
+    "port": 18789,
+    "bind": "loopback",
+    "tailscale": {
+      "mode": "off",
+      "resetOnExit": false
+    },
+    "controlUi": {
+      "allowInsecureAuth": true
+    },
+    "nodes": {
+      "denyCommands": [
+        "camera.snap",
+        "camera.clip",
+        "screen.record",
+        "contacts.add",
+        "calendar.add",
+        "reminders.add",
+        "sms.send",
+        "sms.search"
+      ]
+    }
+  },
+  "session": {
+    "dmScope": "per-channel-peer",
+    "maintenance": {
+      "mode": "warn"
+    }
+  },
+  "tools": {
+    "profile": "coding",
+    "web": {
+      "search": {
+        "provider": "duckduckgo",
+        "enabled": true
+      }
+    }
+  },
+  "channels": {
+    "telegram": {
+      "enabled": true,
+      "groups": {
+        "*": {
+          "requireMention": true
+        }
+      },
+      "accounts": {
+        "default": {
+          "botToken": "8260752664:AAHoFcMkTvrL6yJ2I0GglkBmj0FfS2Iv_8M"
+        },
+        "frontend": {
+          "botToken": "8768037159:AAHSwBaLCFPvmgpazRq7thqVgMKuCiV0-cY"
+        },
+        "backend": {
+          "botToken": "8780669075:AAGsmh-0XQv5I6EHcTxTeFiGsS2J8COAkIw"
+        },
+        "devops": {
+          "botToken": "8730543612:AAHr63lEQ26zqQ9NP94j0Nqnez5uv9odx-4"
+        },
+        "museum": {
+          "botToken": "8431850479:AAGh57muQ6GbyIRlJGZlDnFLgWvwDxbQ6-4"
+        },
+        "deepseek": {
+          "botToken": "8606822817:AAG_Xkgv_4keIjJle7D3wyfI-HODxlo32QI"
+        }
+      }
+    }
+  },
+  "plugins": {
+    "entries": {
+      "duckduckgo": {
+        "enabled": true
+      },
+      "deepseek": {
+        "enabled": true
+      }
+    }
+  },
+  "wizard": {
+    "lastRunAt": "2026-04-02T16:52:19.522Z",
+    "lastRunVersion": "2026.4.1",
+    "lastRunCommand": "onboard",
+    "lastRunMode": "local"
+  },
+  "meta": {
+    "lastTouchedVersion": "2026.4.9",
+    "lastTouchedAt": "2026-05-09T08:20:13.399Z"
+  },
+  "memory": {
+    "backend": "qmd",
+    "qmd": {
+      "includeDefaultMemory": false
+    }
+  }
+}

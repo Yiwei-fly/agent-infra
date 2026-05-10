@@ -1,0 +1,22 @@
+# Secrets - never commit
+.env
+*.key
+*secret*
+
+# Node
+node_modules/
+.npm/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Auto-generated
+skills-lock.json
+
+# Media (generated artifacts)
+media/
